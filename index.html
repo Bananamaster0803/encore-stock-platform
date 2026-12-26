@@ -25,6 +25,9 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .brand-logo svg,.brand-logo img{width:100%;height:100%;object-fit:contain;border-radius:8px}
 .brand-name{font-size:16px;font-weight:800;letter-spacing:.5px}
 .brand-sub{font-size:11px;color:var(--faint);margin-top:1px}
+.hright{display:flex;align-items:center;gap:10px}
+.lang-sel{appearance:none;-webkit-appearance:none;font:700 12px/1 Pretendard,sans-serif;color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;outline:none}
+.lang-sel option{background:#141628;color:#fff}
 .live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 10px;border-radius:99px;border:1px solid rgba(var(--rgb),.4);color:var(--primary);background:rgba(var(--rgb),.08)}
 .live b{width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 8px var(--primary);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -34,17 +37,19 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .hero-title{font-size:28px;font-weight:800;line-height:1.25;margin-top:8px;background:linear-gradient(120deg,#fff 30%,var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-meta{font-size:12px;color:var(--faint);margin-top:8px}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.sum div{padding:14px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center}
+.sum div{padding:14px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .sum b{display:block;font-size:22px;font-weight:800;color:var(--primary)}
 .sum span{font-size:11px;color:var(--faint)}
 .row-head{display:flex;justify-content:space-between;align-items:baseline;padding:26px 18px 12px}
 .row-head h2{font-size:18px;font-weight:800}
 .row-head span{font-size:12px;color:var(--faint)}
-.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 18px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;touch-action:pan-x}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.dragging *{pointer-events:none}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 168px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:transform .25s,border-color .25s;animation:rise .6s both}
+.card{flex:0 0 168px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .6s both;user-select:none;-webkit-user-select:none}
 .card:active{transform:scale(.97)}
-.card:hover{border-color:rgba(var(--rgb),.5)}
+.card:hover{border-color:rgba(var(--rgb),.5);box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 20px rgba(var(--rgb),.12)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 .poster{position:relative;aspect-ratio:2/3;background:linear-gradient(160deg,rgba(var(--rgb),.25),rgba(0,0,0,.6));overflow:hidden}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -57,8 +62,7 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .chg.down{color:#60a5fa;background:rgba(59,130,246,.15)}
 .chg.flat{color:var(--faint);background:rgba(255,255,255,.08)}
 .poster .chg{position:absolute;top:8px;left:8px;z-index:2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tag-out{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.7);color:#fff}
-.card.out .poster img,.card.out .ph{filter:grayscale(1);opacity:.6}
+.tag-out{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:linear-gradient(90deg,#c026d3,var(--primary));color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .cb{padding:12px}
 .ct{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp{font-size:18px;font-weight:800;margin-top:4px;color:var(--primary)}
@@ -66,6 +70,9 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary2),var(--primary));transition:width 1s}
 .bm{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);margin-top:6px}
+.hot{display:flex;gap:6px;margin-top:8px}
+.hot i{flex:1;font-style:normal;font-size:10px;font-weight:700;color:rgba(255,255,255,.75);padding:5px 7px;border-radius:9px;background:rgba(var(--rgb),.09);border:1px solid rgba(var(--rgb),.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hot i em{font-style:normal;color:var(--primary)}
 .sk .poster{animation:shim 1.2s infinite}
 .sk .ln{height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin-bottom:8px;animation:shim 1.2s infinite}
 @keyframes shim{50%{opacity:.4}}
@@ -77,7 +84,6 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .sheet.on .sheet-bd{opacity:1}
 .panel{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .sheet.on .panel{transform:none}
-.grab{display:none}
 .close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:24px;line-height:1}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .d-hero{position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
@@ -92,11 +98,17 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .d-price small{font-size:11px;color:var(--faint)}
 .d-desc{font-size:14px;line-height:1.75;color:rgba(255,255,255,.8);margin-top:18px;white-space:pre-wrap}
 .d-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.d-stat{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.d-stat{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .d-stat span{display:block;font-size:11px;color:var(--faint)}
 .d-stat b{display:block;font-size:17px;font-weight:800;margin-top:4px}
+.d-stat b.pulse{color:var(--primary)}
 .d-prog{margin-top:14px;height:7px}
-.chart-box{margin-top:20px;padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.chart-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;font-weight:700;transition:border-color .25s}
+.chart-toggle:hover{border-color:rgba(var(--rgb),.5)}
+.chart-toggle .arr{font-size:12px;color:var(--primary);transition:transform .3s}
+.chart-toggle.on .arr{transform:rotate(180deg)}
+.chart-box{display:none;margin-top:12px;padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.chart-box.on{display:block;animation:rise .4s both}
 .chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .chart-head b{font-size:15px}
 .chart-head span{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(var(--rgb),.15);color:var(--primary)}
@@ -104,7 +116,7 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .cta{position:absolute;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
 .buy{width:100%;height:54px;border-radius:16px;font-size:17px;font-weight:800;color:#000;background:linear-gradient(90deg,var(--primary),var(--primary2));box-shadow:0 10px 30px rgba(var(--rgb),.35);transition:transform .2s}
 .buy:active{transform:scale(.98)}
-.buy:disabled{background:#3a3a44;color:rgba(255,255,255,.5);box-shadow:none;cursor:not-allowed}
+.buy:disabled{background:linear-gradient(90deg,#4b5563,#374151);color:rgba(255,255,255,.75);box-shadow:none;cursor:not-allowed}
 .pop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .3s}
 .pop.on{visibility:visible;opacity:1}
 .pop-bd{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -125,7 +137,8 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .tip{margin-top:16px;font-size:14px;line-height:1.6}
 .pop-close{margin-top:18px;width:100%;height:46px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:15px}
 @media(min-width:768px){
-  .hero,.row-head{max-width:1100px;margin:0 auto}
+  .hero,.row-head,.rail{max-width:1100px;margin:0 auto}
+  .rail{width:100%}
   .card{flex-basis:200px}
   .panel{inset:4vh auto 4vh 50%;width:480px;transform:translate(-50%,110%);border-radius:24px;border:1px solid var(--line);overflow:hidden}
   .sheet.on .panel{transform:translate(-50%,0)}
@@ -141,25 +154,35 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
     <div class="brand-logo" id="brandLogo"></div>
     <div>
       <div class="brand-name" id="brandName">Encore Films</div>
-      <div class="brand-sub" id="brandSub">숏드라마 투자 플랫폼</div>
+      <div class="brand-sub" id="brandSub"></div>
     </div>
   </div>
-  <div class="live"><b></b>LIVE</div>
+  <div class="hright">
+    <select class="lang-sel" id="langSel" onchange="setLang(this.value)">
+      <option value="ko">한국어</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="en">EN</option>
+      <option value="fr">FR</option>
+      <option value="de">DE</option>
+    </select>
+    <div class="live"><b></b>LIVE</div>
+  </div>
 </header>
 
 <main class="main">
   <section class="hero">
     <div class="kicker">SHORT DRAMA COPYRIGHT MARKET</div>
-    <h1 class="hero-title">숏드라마 판권<br>실시간 시세</h1>
-    <p class="hero-meta" id="updated">불러오는 중…</p>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-meta" id="updated"></p>
     <div class="sum">
-      <div><b id="sumWorks">-</b><span>등록 작품</span></div>
-      <div><b id="sumAvail">-</b><span>구매 가능</span></div>
-      <div><b id="sumUp">-</b><span>전일 대비 상승</span></div>
+      <div><b id="sumWorks">-</b><span id="lbWorks"></span></div>
+      <div><b id="sumAvail">-</b><span id="lbAvail"></span></div>
+      <div><b id="sumUp">-</b><span id="lbUp"></span></div>
     </div>
   </section>
 
-  <div class="row-head"><h2>인기 숏드라마</h2><span>밀어서 더 보기 →</span></div>
+  <div class="row-head"><h2 id="rowTitle"></h2><span id="rowMore"></span></div>
   <div class="rail" id="rail"></div>
   <footer class="foot" id="foot">© Encore Films</footer>
 </main>
@@ -167,27 +190,30 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 <div class="sheet" id="sheet">
   <div class="sheet-bd" onclick="closeDetail()"></div>
   <div class="panel">
-    <button class="close" onclick="closeDetail()" aria-label="닫기">×</button>
+    <button class="close" onclick="closeDetail()" aria-label="close">×</button>
     <div class="scroll" id="sheetScroll">
       <div class="d-hero"><div class="d-bg" id="dBg"></div><div class="d-poster" id="dPoster"></div></div>
       <div class="d-body">
         <h2 class="d-title" id="dTitle"></h2>
-        <div class="d-price"><b id="dPrice"></b><span class="chg" id="dChg"></span><small>전일 대비</small></div>
+        <div class="d-price"><b id="dPrice"></b><span class="chg" id="dChg"></span><small id="lbPrev"></small></div>
         <p class="d-desc" id="dDesc"></p>
         <div class="d-stats">
-          <div class="d-stat"><span>판매 / 총량</span><b id="dSold"></b></div>
-          <div class="d-stat"><span>잔여 판권</span><b id="dRemain"></b></div>
-          <div class="d-stat"><span>15일 최고가</span><b id="dHigh"></b></div>
-          <div class="d-stat"><span>15일 최저가</span><b id="dLow"></b></div>
+          <div class="d-stat"><span id="lbSold"></span><b id="dSold"></b></div>
+          <div class="d-stat"><span id="lbRemain"></span><b id="dRemain"></b></div>
+          <div class="d-stat"><span id="lbReserve"></span><b class="pulse" id="dReserve"></b></div>
+          <div class="d-stat"><span id="lbViews"></span><b class="pulse" id="dViews"></b></div>
+          <div class="d-stat"><span id="lbHigh"></span><b id="dHigh"></b></div>
+          <div class="d-stat"><span id="lbLow"></span><b id="dLow"></b></div>
         </div>
         <div class="bar d-prog"><i id="dBar"></i></div>
-        <div class="chart-box">
-          <div class="chart-head"><b>15일 가격 추이</b><span>일봉</span></div>
+        <button class="chart-toggle" id="chartTgl" onclick="toggleChart()"><span id="lbChartTgl"></span><span class="arr">▼</span></button>
+        <div class="chart-box" id="chartBox">
+          <div class="chart-head"><b id="lbChart"></b><span id="lbDaily"></span></div>
           <canvas id="dChart"></canvas>
         </div>
       </div>
     </div>
-    <div class="cta"><button class="buy" id="buyBtn" onclick="openLine()">구매 신청하기</button></div>
+    <div class="cta"><button class="buy" id="buyBtn" onclick="openLine()"></button></div>
   </div>
 </div>
 
@@ -197,17 +223,18 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
     <div class="pop-badge">LINE</div>
     <h3 id="lineDrama"></h3>
     <p class="pop-sub" id="lineSub"></p>
-    <div class="qr"><img id="lineQr" alt="LINE QR"><div class="qr-empty" id="qrEmpty">QR 코드 준비 중</div></div>
-    <div class="idrow"><span>LINE ID</span><b id="lineId"></b><button id="copyBtn" onclick="copyId()">복사</button></div>
-    <p class="tip">LINE에서 구매 상세 내용을 문의해 주세요</p>
-    <button class="pop-close" onclick="closeLine()">닫기</button>
+    <div class="qr"><img id="lineQr" alt="LINE QR"><div class="qr-empty" id="qrEmpty"></div></div>
+    <div class="idrow"><span>LINE ID</span><b id="lineId"></b><button id="copyBtn" onclick="copyId()"></button></div>
+    <p class="tip" id="lineTip"></p>
+    <button class="pop-close" onclick="closeLine()" id="lbClose"></button>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
 <script>
 const SB_URL = 'https://unsxprbxztpgholjojkh.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVuc3hwcmJ4enRwZ2hvbGpvamtoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MDk3OTQsImV4cCI6MjExMDM4NTc5NH0.oGtTGf2uFuq41fV-Wn6aHNdDnCBGBomJIZ1yAbmyWtY';
+const SB_KEY = 'sb_publishable_b4pX34u4nPo9AH9ggRJ1PQ_S6DUPw-S';
+
 
 const THEMES = [
   {p:'#00d4ff',s:'#3b82f6',bg:'#070b1f'},{p:'#b794f6',s:'#6d28d9',bg:'#0f0820'},
@@ -220,10 +247,59 @@ const THEMES = [
   {p:'#cbd5e1',s:'#64748b',bg:'#0f141c'},{p:'#818cf8',s:'#3730a3',bg:'#020617'}
 ];
 
+const I18N = {
+ko:{sub:'숏드라마 투자 플랫폼',hero:'숏드라마 판권<br>실시간 시세',works:'등록 작품',avail:'구매 가능',up:'전일 대비 상승',rowTitle:'인기 숏드라마',rowMore:'밀어서 더 보기 →',loading:'불러오는 중…',updated:'업데이트',sold:'판매 / 총량',remain:'잔여 판권',reserve:'예약 인원',views:'오늘 조회수',high:'15일 최고가',low:'15일 최저가',prev:'전일 대비',share:'주',chartTgl:'가격 추이 보기',chart:'15일 가격 추이',daily:'일봉',buy:'구매 신청하기',soldout:'품절',lineTip:'LINE에서 구매 상세 내용을 문의해 주세요',copy:'복사',copied:'복사됨 ✓',qrEmpty:'QR 코드 준비 중',chartWait:'가격 데이터 준비 중',noDesc:'작품 소개 준비 중입니다.',empty:'등록된 작품이 없습니다',err:'데이터를 불러올 수 없습니다',soldN:'판매',remainN:'잔여',resv:'예약',today:'오늘',unit:'명',tz:'Asia/Seoul',fmtV:n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'만':n.toLocaleString('ko-KR')},
+ja:{sub:'ショートドラマ投資プラットフォーム',hero:'ショートドラマ版権<br>リアルタイム相場',works:'登録作品',avail:'購入可能',up:'前日比上昇',rowTitle:'人気のショートドラマ',rowMore:'スワイプしてさらに →',loading:'読み込み中…',updated:'更新',sold:'販売 / 総量',remain:'残り版権',reserve:'予約人数',views:'本日の閲覧数',high:'15日最高',low:'15日最安',prev:'前日比',share:'株',chartTgl:'価格チャートを表示',chart:'15日間の価格推移',daily:'日足',buy:'購入を申し込む',soldout:'完売',lineTip:'ご購入の詳細はLINEまでお問い合わせください',copy:'コピー',copied:'コピーしました ✓',qrEmpty:'QRコード準備中',chartWait:'価格データ準備中',noDesc:'作品紹介準備中です。',empty:'登録された作品がありません',err:'データを読み込めません',soldN:'販売',remainN:'残り',resv:'予約',today:'本日',unit:'人',tz:'Asia/Tokyo',fmtV:n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':n.toLocaleString('ja-JP')},
+zh:{sub:'短剧版权投资平台',hero:'短剧版权<br>实时行情',works:'上架作品',avail:'可购买',up:'较昨日上涨',rowTitle:'人气短剧',rowMore:'滑动查看更多 →',loading:'加载中…',updated:'更新',sold:'已售 / 总量',remain:'剩余份额',reserve:'预约人数',views:'今日浏览量',high:'15日最高',low:'15日最低',prev:'较昨日',share:'份',chartTgl:'查看价格走势',chart:'15日价格走势',daily:'日K',buy:'立即申请购买',soldout:'已售罄',lineTip:'购买详情请通过LINE咨询',copy:'复制',copied:'已复制 ✓',qrEmpty:'二维码准备中',chartWait:'价格数据准备中',noDesc:'作品介绍准备中。',empty:'暂无上架作品',err:'无法加载数据',soldN:'已售',remainN:'剩余',resv:'预约',today:'今日',unit:'人',tz:'Asia/Seoul',fmtV:n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':n.toLocaleString('zh-CN')},
+en:{sub:'Short Drama Investment Platform',hero:'Short Drama Copyright<br>Live Market',works:'Listed Works',avail:'Available',up:'Up vs Yesterday',rowTitle:'Popular Short Dramas',rowMore:'Swipe for more →',loading:'Loading…',updated:'Updated',sold:'Sold / Total',remain:'Remaining',reserve:'Reservations',views:'Views Today',high:'15d High',low:'15d Low',prev:'vs yesterday',share:'sh',chartTgl:'View Price Chart',chart:'15-Day Price Trend',daily:'Daily',buy:'Apply to Purchase',soldout:'SOLD OUT',lineTip:'Please contact us on LINE for purchase details',copy:'Copy',copied:'Copied ✓',qrEmpty:'QR coming soon',chartWait:'Preparing price data',noDesc:'Description coming soon.',empty:'No works listed yet',err:'Failed to load data',soldN:'Sold',remainN:'Left',resv:'RSVD',today:'Today',unit:'',tz:'Asia/Seoul',fmtV:n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':n.toLocaleString('en-US')},
+fr:{sub:'Plateforme d\'investissement en dramas',hero:'Droits de dramas courts<br>Cours en direct',works:'Œuvres listées',avail:'Disponibles',up:'En hausse',rowTitle:'Dramas populaires',rowMore:'Balayer pour voir plus →',loading:'Chargement…',updated:'Mis à jour',sold:'Vendu / Total',remain:'Restant',reserve:'Réservations',views:'Vues aujourd\'hui',high:'Haut 15j',low:'Bas 15j',prev:'vs hier',share:'p',chartTgl:'Voir le graphique',chart:'Tendance sur 15 jours',daily:'Jour',buy:'Demander l\'achat',soldout:'ÉPUISÉ',lineTip:'Contactez-nous sur LINE pour les détails',copy:'Copier',copied:'Copié ✓',qrEmpty:'QR bientôt disponible',chartWait:'Préparation des données',noDesc:'Description à venir.',empty:'Aucune œuvre',err:'Échec du chargement',soldN:'Vendu',remainN:'Reste',resv:'RÉSV',today:'Auj.',unit:'',tz:'Asia/Seoul',fmtV:n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':n.toLocaleString('fr-FR')},
+de:{sub:'Kurz-Drama-Investitionsplattform',hero:'Kurz-Drama-Rechte<br>Live-Kurs',works:'Werke',avail:'Verfügbar',up:'Gestiegen',rowTitle:'Beliebte Kurz-Dramen',rowMore:'Wischen für mehr →',loading:'Lädt…',updated:'Aktualisiert',sold:'Verkauft / Gesamt',remain:'Restlich',reserve:'Reservierungen',views:'Heutige Aufrufe',high:'15T Hoch',low:'15T Tief',prev:'vs gestern',share:'St',chartTgl:'Kursverlauf anzeigen',chart:'15-Tage-Kursverlauf',daily:'Täglich',buy:'Kauf anfragen',soldout:'AUSVERKAUFT',lineTip:'Details zum Kauf erfragen Sie bitte per LINE',copy:'Kopieren',copied:'Kopiert ✓',qrEmpty:'QR folgt in Kürze',chartWait:'Daten werden vorbereitet',noDesc:'Beschreibung folgt.',empty:'Keine Werke',err:'Laden fehlgeschlagen',soldN:'Verk.',remainN:'Rest',resv:'RSRV',today:'Heute',unit:'',tz:'Asia/Seoul',fmtV:n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':n.toLocaleString('de-DE')}
+};
+
 const { createClient } = window.supabase;
 const sb = createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 let DRAMAS = [], S = {}, current = null;
+let LANG = localStorage.getItem('ef_lang') || 'ko';
+if(!I18N[LANG]) LANG = 'ko';
+let T = I18N[LANG];
+
+function setLang(l){
+  LANG = I18N[l] ? l : 'ko';
+  localStorage.setItem('ef_lang', LANG);
+  T = I18N[LANG];
+  document.documentElement.lang = LANG;
+  applyUI();
+  if(DRAMAS.length) render();
+}
+window.setLang = setLang;
+
+function applyUI(){
+  $('langSel').value = LANG;
+  $('heroTitle').innerHTML = T.hero;
+  $('lbWorks').textContent = T.works;
+  $('lbAvail').textContent = T.avail;
+  $('lbUp').textContent = T.up;
+  $('rowTitle').textContent = T.rowTitle;
+  $('rowMore').textContent = T.rowMore;
+  $('brandSub').textContent = S.site_subtitle || T.sub;
+  $('lbPrev').textContent = T.prev;
+  $('lbSold').textContent = T.sold;
+  $('lbRemain').textContent = T.remain;
+  $('lbReserve').textContent = T.reserve;
+  $('lbViews').textContent = T.views;
+  $('lbHigh').textContent = T.high;
+  $('lbLow').textContent = T.low;
+  $('lbChartTgl').textContent = T.chartTgl;
+  $('lbChart').textContent = T.chart;
+  $('lbDaily').textContent = T.daily;
+  $('qrEmpty').textContent = T.qrEmpty;
+  $('lineTip').textContent = T.lineTip;
+  $('lbClose').textContent = '✕';
+  const name = S.site_title || 'Encore Films';
+  document.title = name + ' · ' + T.sub;
+  if(current){ $('buyBtn').textContent = current.remain<=0 ? T.soldout : T.buy; }
+}
 
 function logoSVG(id){
   return `<svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="${id}" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--primary2)"/></linearGradient></defs><path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z" fill="rgba(255,255,255,.06)" stroke="url(#${id})" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 10.5H9.5v11h5M9.5 16h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 21.5v-11h5M17.5 16h4" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -238,10 +314,9 @@ function applyTheme(i){
   r.setProperty('--bg',t.bg); r.setProperty('--rgb',hexRgb(t.p));
   document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg);
 }
-
 function todayKST(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})}
 function shiftDate(d,n){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
-function fmtN(n){return Number(n||0).toLocaleString('ko-KR')}
+function fmtN(n){return Number(n||0).toLocaleString(LANG==='ko'?'ko-KR':LANG==='ja'?'ja-JP':LANG==='zh'?'zh-CN':LANG)}
 function fmtPrice(v){if(v===null||v===undefined)return '—';return (S.currency ?? '$')+Number(v).toLocaleString('en-US',{maximumFractionDigits:2})}
 function calcChg(p){if(p.length<2)return null;const a=p[p.length-2].price,b=p[p.length-1].price;return a?(b-a)/a*100:null}
 function chgCls(c){return c===null||c===0?'flat':c>0?'up':'down'}
@@ -263,45 +338,51 @@ async function load(){
   if(hR.error) throw new Error(hR.error.message);
   if(sR.error) throw new Error(sR.error.message);
   const dramas = dR.data || [], hist = hR.data || [], sets = sR.data || [];
-
   const by = {};
   hist.forEach(h=>{(by[h.drama_id]=by[h.drama_id]||[]).push({date:h.price_date,price:Number(h.price)})});
   applySettings(sets[0]||{});
   DRAMAS = dramas.map(d=>{
     const pts=(by[d.id]||[]).slice(0,15).reverse();
     const total=Number(d.total_shares)||0, sold=Math.min(Number(d.sold_shares)||0,total);
-    return {...d,total,sold,remain:Math.max(0,total-sold),pts,price:pts.length?pts[pts.length-1].price:null,chg:calcChg(pts)};
+    return {...d,total,sold,remain:Math.max(0,total-sold),pts,
+      price:pts.length?pts[pts.length-1].price:null,
+      chg:calcChg(pts),
+      reserve:Number(d.reservation_count)||0,
+      views:Number(d.today_views)||0};
   });
+  applyUI();
   render();
-  $('updated').textContent='업데이트 '+new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})+' (KST)';
+  $('updated').textContent = T.updated + ' ' + new Date().toLocaleTimeString(LANG==='ko'?'ko-KR':LANG==='ja'?'ja-JP':LANG,{timeZone:T.tz,hour:'2-digit',minute:'2-digit'}) + ' (KST)';
 }
 
 function applySettings(s){
   S = s;
   applyTheme(Number(s.theme)||0);
-  const name=s.site_title||'Encore Films', sub=s.site_subtitle ?? '숏드라마 투자 플랫폼';
-  $('brandName').textContent=name; $('brandSub').textContent=sub;
+  const name=s.site_title||'Encore Films';
+  $('brandName').textContent=name;
   $('foot').textContent='© '+name;
-  document.title = sub ? name+' · '+sub : name;
+  $('brandSub').textContent = s.site_subtitle || T.sub;
+  document.title = name + ' · ' + T.sub;
   $('brandLogo').innerHTML = s.logo_url ? `<img src="${esc(s.logo_url)}" alt="">` : logoSVG('efg');
 }
 
 function cardHTML(d,i){
   const pct=d.total?Math.round(d.sold/d.total*100):0;
-  return `<div class="card${d.remain<=0?' out':''}" style="animation-delay:${i*70}ms" onclick="openDetail(${d.id})">
-    <div class="poster">${posterHTML(d)}<span class="chg ${chgCls(d.chg)}">${chgText(d.chg)}</span>${d.remain<=0?'<span class="tag-out">품절</span>':''}</div>
+  return `<div class="card" style="animation-delay:${i*70}ms" onclick="openDetail(${d.id})">
+    <div class="poster">${posterHTML(d)}<span class="chg ${chgCls(d.chg)}">${chgText(d.chg)}</span>${d.remain<=0?`<span class="tag-out">${esc(T.soldout)}</span>`:''}</div>
     <div class="cb">
-      <div class="ct">${esc(d.title||'제목 미정')}</div>
+      <div class="ct">${esc(d.title||'—')}</div>
       <div class="cp">${fmtPrice(d.price)}</div>
       <canvas class="spark" id="sp${d.id}"></canvas>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="bm"><span>판매 ${fmtN(d.sold)} / ${fmtN(d.total)}</span><span>잔여 ${fmtN(d.remain)}</span></div>
+      <div class="bm"><span>${esc(T.soldN)} ${fmtN(d.sold)} / ${fmtN(d.total)}</span><span>${esc(T.remainN)} ${fmtN(d.remain)}</span></div>
+      <div class="hot"><i>${esc(T.resv)} <em>${T.fmtV(d.reserve)}</em>${T.unit}</i><i>${esc(T.today)} <em>${T.fmtV(d.views)}</em></i></div>
     </div></div>`;
 }
 
 function render(){
   const rail=$('rail');
-  if(!DRAMAS.length){rail.innerHTML='<div class="empty">등록된 작품이 없습니다</div>';return}
+  if(!DRAMAS.length){rail.innerHTML=`<div class="empty">${esc(T.empty)}</div>`;return}
   rail.innerHTML=DRAMAS.map(cardHTML).join('');
   requestAnimationFrame(()=>DRAMAS.forEach((d,i)=>{
     const c=$('sp'+d.id); if(c) setTimeout(()=>drawChart(c,d.pts,false),300+i*70);
@@ -313,6 +394,7 @@ function render(){
 
 function showSkeleton(){
   $('rail').innerHTML=Array.from({length:4},(_,i)=>`<div class="card sk" style="animation-delay:${i*70}ms"><div class="poster"></div><div class="cb"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%;height:18px"></div><div class="ln" style="height:40px"></div></div></div>`).join('');
+  $('updated').textContent = T.loading;
 }
 
 function drawChart(cv,pts,full){
@@ -326,7 +408,7 @@ function drawChart(cv,pts,full){
   if(!pts.length){
     ctx.clearRect(0,0,w,h);
     ctx.fillStyle='rgba(255,255,255,.35)'; ctx.font=(full?13:11)+'px Pretendard,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('가격 데이터 준비 중',w/2,h/2); return;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(T.chartWait,w/2,h/2); return;
   }
   const vals=pts.map(p=>p.price);
   let max=Math.max(...vals),min=Math.min(...vals);
@@ -378,59 +460,114 @@ function openDetail(id){
   current=d;
   $('dBg').style.backgroundImage=d.poster_url?`url("${d.poster_url.replace(/"/g,'%22')}")`:'none';
   $('dPoster').innerHTML=posterHTML(d);
-  $('dTitle').textContent=d.title||'제목 미정';
+  $('dTitle').textContent=d.title||'—';
   $('dPrice').textContent=fmtPrice(d.price);
   const c=$('dChg'); c.className='chg '+chgCls(d.chg); c.textContent=chgText(d.chg);
-  $('dDesc').textContent=d.description||'작품 소개 준비 중입니다.';
+  $('dDesc').textContent=d.description||T.noDesc;
   $('dSold').textContent=fmtN(d.sold)+' / '+fmtN(d.total);
-  $('dRemain').textContent=fmtN(d.remain)+' 주';
+  $('dRemain').textContent=fmtN(d.remain)+' '+T.share;
+  $('dReserve').textContent=T.fmtV(d.reserve)+T.unit;
+  $('dViews').textContent=T.fmtV(d.views);
   const v=d.pts.map(p=>p.price);
   $('dHigh').textContent=v.length?fmtPrice(Math.max(...v)):'—';
   $('dLow').textContent=v.length?fmtPrice(Math.min(...v)):'—';
   $('dBar').style.width='0%';
   const b=$('buyBtn');
-  if(d.remain<=0){b.disabled=true;b.textContent='품절'}
-  else{b.disabled=false;b.textContent='구매 신청하기'}
+  if(d.remain<=0){b.disabled=true;b.textContent=T.soldout}
+  else{b.disabled=false;b.textContent=T.buy}
+  const cb=$('chartBox'), ct=$('chartTgl');
+  cb.classList.remove('on'); ct.classList.remove('on');
   $('sheetScroll').scrollTop=0;
   $('sheet').classList.add('on');
   document.body.style.overflow='hidden';
   setTimeout(()=>{
     $('dBar').style.width=(d.total?Math.round(d.sold/d.total*100):0)+'%';
-    drawChart($('dChart'),d.pts,true);
   },380);
 }
+window.openDetail = openDetail;
 function closeDetail(){$('sheet').classList.remove('on');document.body.style.overflow='';current=null}
+window.closeDetail = closeDetail;
+
+function toggleChart(){
+  const cb=$('chartBox'), ct=$('chartTgl');
+  const on=!cb.classList.contains('on');
+  cb.classList.toggle('on',on); ct.classList.toggle('on',on);
+  if(on && current) setTimeout(()=>drawChart($('dChart'),current.pts,true),60);
+}
+window.toggleChart = toggleChart;
 
 function openLine(){
-  if(!current||current.remain<=0) return;
+  if(!current) return;
   $('lineDrama').textContent=current.title||'';
-  $('lineSub').textContent='현재가 '+fmtPrice(current.price)+' · 잔여 '+fmtN(current.remain)+'주';
-  $('lineId').textContent=S.line_id||'@encorefilms';
-  $('copyBtn').textContent='복사';
-  if(S.line_qr_url){$('lineQr').src=S.line_qr_url;$('lineQr').style.display='block';$('qrEmpty').style.display='none'}
+  $('lineSub').textContent=fmtPrice(current.price)+' · '+T.remainN+' '+fmtN(current.remain)+' '+T.share;
+  const lid = current.line_id || S.line_id || '@encorefilms';
+  const qr  = current.line_qr_url || S.line_qr_url;
+  $('lineId').textContent=lid;
+  $('copyBtn').textContent=T.copy;
+  if(qr){$('lineQr').src=qr;$('lineQr').style.display='block';$('qrEmpty').style.display='none'}
   else{$('lineQr').style.display='none';$('qrEmpty').style.display='flex'}
   $('linePop').classList.add('on');
 }
+window.openLine = openLine;
 function closeLine(){$('linePop').classList.remove('on')}
+window.closeLine = closeLine;
 
 function copyId(){
-  const t=$('lineId').textContent, done=()=>{$('copyBtn').textContent='복사됨 ✓'};
+  const t=$('lineId').textContent, done=()=>{$('copyBtn').textContent=T.copied};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(fb)}else fb();
   function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
 }
+window.copyId = copyId;
+
+// ===== 电脑端左右滑动修复：滚轮 + 鼠标拖动 =====
+(function(){
+  const rail = $('rail');
+  rail.addEventListener('wheel', e=>{
+    if(rail.scrollWidth <= rail.clientWidth + 2) return;
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+      e.preventDefault();
+      rail.scrollLeft += e.deltaY;
+    }
+  }, {passive:false});
+
+  let drag = null, suppressClick = false;
+  rail.addEventListener('pointerdown', e=>{
+    if(e.pointerType === 'touch' || e.button !== 0) return;
+    drag = {x:e.clientX, left:rail.scrollLeft, moved:false};
+  });
+  window.addEventListener('pointermove', e=>{
+    if(!drag) return;
+    const dx = e.clientX - drag.x;
+    if(!drag.moved && Math.abs(dx) > 4){
+      drag.moved = true;
+      rail.classList.add('dragging');
+    }
+    if(drag.moved) rail.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', ()=>{
+    if(drag && drag.moved) suppressClick = true;
+    drag = null;
+    rail.classList.remove('dragging');
+    if(suppressClick) setTimeout(()=>{suppressClick=false}, 60);
+  });
+  rail.addEventListener('click', e=>{
+    if(suppressClick){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
+})();
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('linePop').classList.contains('on'))closeLine();else closeDetail()}});
 let rt;
 window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
   DRAMAS.forEach(d=>{const c=$('sp'+d.id);if(c)drawChart(c,d.pts,false)});
-  if(current) drawChart($('dChart'),current.pts,true);
+  if(current && $('chartBox').classList.contains('on')) drawChart($('dChart'),current.pts,true);
 },200)});
 
+setLang(LANG);
 showSkeleton();
 load().catch(err=>{
   console.error(err);
-  $('updated').textContent='연결 오류';
-  $('rail').innerHTML='<div class="empty">데이터를 불러올 수 없습니다<br><small style="opacity:.6;word-break:break-all">'+esc(err.message).slice(0,160)+'</small></div>';
+  $('updated').textContent='ERROR';
+  $('rail').innerHTML=`<div class="empty">${esc(T.err)}<br><small style="opacity:.6;word-break:break-all">${esc(err.message).slice(0,160)}</small></div>`;
 });
 setInterval(()=>{load().catch(()=>{})},60000);
 </script>
