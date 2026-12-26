@@ -21,7 +21,6 @@ textarea{resize:vertical;min-height:80px}
 img{max-width:100%;display:block}
 a{color:var(--primary);text-decoration:none}
 
-/* LOGIN */
 #loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(0,212,255,.12) 0%,transparent 70%),var(--bg)}
 .login-card{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center}
 .login-logo{width:52px;height:52px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
@@ -32,11 +31,11 @@ a{color:var(--primary);text-decoration:none}
 .login-input{font-size:16px;padding:12px 14px;text-align:center;margin-bottom:16px}
 .login-btn{width:100%;height:48px;border-radius:var(--radius);background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-size:16px;font-weight:700;transition:opacity .2s}
 .login-btn:active{opacity:.8}
+.login-btn:disabled{opacity:.5;cursor:not-allowed}
 .login-err{font-size:13px;color:var(--danger);margin-top:10px;min-height:18px}
 .login-shake{animation:shake .4s}
 @keyframes shake{10%,90%{transform:translateX(-3px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-3px)}}
 
-/* LAYOUT */
 #adminMain{display:none;min-height:100vh;flex-direction:column}
 header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px}
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:52px}
@@ -48,7 +47,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .logout-btn{font-size:13px;color:var(--muted);padding:6px 10px;border-radius:var(--radius-sm);border:1px solid var(--border)}
 .logout-btn:active{background:var(--surface2)}
 
-/* TABS */
 .tab-bar{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surface);scrollbar-width:none}
 .tab-bar::-webkit-scrollbar{display:none}
 .tab-btn{flex:none;padding:12px 18px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
@@ -56,26 +54,24 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .tab-content{display:none;padding:16px}
 .tab-content.active{display:block}
 
-/* CARDS */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
 .card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px}
 .section-title{font-size:16px;font-weight:700;margin-bottom:14px}
 
-/* DRAMA LIST */
 .drama-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;cursor:pointer;transition:border-color .2s}
 .drama-item:active{border-color:var(--primary)}
 .drama-thumb{width:48px;height:64px;border-radius:6px;object-fit:cover;background:var(--surface2);flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--faint);overflow:hidden}
 .drama-thumb img{width:100%;height:100%;object-fit:cover}
 .drama-meta{flex:1;min-width:0}
 .drama-name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.drama-info-row{display:flex;gap:12px;margin-top:4px}
+.drama-info-row{display:flex;gap:12px;margin-top:4px;flex-wrap:wrap}
 .drama-info-row span{font-size:12px;color:var(--muted)}
+.drama-info-row .hotnum{color:var(--primary);font-weight:600}
 .drama-price{font-size:14px;font-weight:700;color:var(--primary);white-space:nowrap}
 .drama-arr{color:var(--faint);font-size:18px}
 .add-drama-btn{width:100%;height:48px;border-radius:var(--radius);border:1.5px dashed var(--border);color:var(--muted);font-size:14px;margin-top:4px;transition:border-color .2s,color .2s}
 .add-drama-btn:active{border-color:var(--primary);color:var(--primary)}
 
-/* MODAL */
 .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
 .modal-overlay.on{display:flex}
 .modal-sheet{width:100%;max-width:520px;background:var(--surface);border-radius:20px 20px 0 0;padding:0 0 env(safe-area-inset-bottom,0) 0;max-height:92vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.32,1.25,.5,1)}
@@ -92,7 +88,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-hint{font-size:12px;color:var(--faint);margin-top:4px}
 
-/* POSTER UPLOAD */
 .poster-upload{width:100%;height:140px;border-radius:var(--radius);border:1.5px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s}
 .poster-upload:active{border-color:var(--primary)}
 .poster-upload img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -100,7 +95,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .poster-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .poster-url-input{margin-top:8px}
 
-/* PRICE ENTRY */
 .price-select{margin-bottom:12px}
 .price-current{background:var(--surface2);border-radius:var(--radius);padding:14px;margin-bottom:12px;text-align:center}
 .price-current .pclabel{font-size:12px;color:var(--muted);margin-bottom:4px}
@@ -119,13 +113,20 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .ph-edit-row input[type=date]{width:140px;padding:5px 8px;font-size:13px;height:30px}
 .ph-edit-row input[type=number]{flex:1;min-width:100px;padding:5px 8px;font-size:13px;height:30px}
 
-/* ADD PRICE MODAL */
 .add-price-card{margin-top:12px;padding:12px;border:1.5px dashed var(--border);border-radius:var(--radius);background:var(--surface2)}
 .add-price-card h4{font-size:13px;color:var(--muted);margin-bottom:10px}
 .add-price-form{display:grid;gap:10px}
 .add-price-form input{padding:8px 10px;font-size:13px}
 
-/* SETTINGS */
+.gen-card{margin-top:12px;padding:16px;border:1.5px solid rgba(0,212,255,.25);border-radius:var(--radius);background:rgba(0,212,255,.04)}
+.gen-card h4{font-size:13px;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.gen-preview{margin-top:12px;max-height:160px;overflow-y:auto;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);padding:8px}
+.gen-preview-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.gen-preview-row:last-child{border-bottom:none}
+.gen-preview-row .gp-date{color:var(--muted)}
+.gen-preview-row .gp-price{font-weight:600}
+.gen-preview-row .gp-chg{font-size:11px}
+
 .setting-row{margin-bottom:18px}
 .setting-label{font-size:13px;color:var(--muted);margin-bottom:8px;display:block}
 .qr-upload{width:140px;height:140px;border-radius:var(--radius);border:1.5px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;position:relative;overflow:hidden}
@@ -137,38 +138,34 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 .theme-swatch:active{transform:scale(.9)}
 .theme-name{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px;text-align:center}
 
-/* BUTTONS */
 .btn{height:46px;padding:0 20px;border-radius:var(--radius);font-size:15px;font-weight:600;transition:opacity .2s,transform .1s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{opacity:.85;transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
 .btn-danger{background:rgba(248,113,113,.15);color:var(--danger);border:1px solid rgba(248,113,113,.3)}
 .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-warn{background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.3)}
 .btn-block{width:100%}
 .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:var(--radius-sm)}
 
-/* STATS */
 .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center}
 .stat-box b{font-size:22px;font-weight:800;color:var(--primary);display:block}
 .stat-box span{font-size:12px;color:var(--muted)}
 
-/* TOAST（修复：calc 里 + 两边必须有空格，否则整行失效，提示条跑到屏幕外） */
 #toast{position:fixed;bottom:calc(env(safe-area-inset-bottom, 0px) + 20px);left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:10px 20px;font-size:14px;font-weight:600;z-index:999;transition:transform .3s,opacity .3s;opacity:0;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 #toast.ok{border-color:var(--success);color:var(--success)}
 #toast.err{border-color:var(--danger);color:var(--danger);border-radius:14px}
+#toast.warn{border-color:var(--warn);color:var(--warn)}
 
-/* SPINNER */
 .spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* SAFE AREA */
 .bottom-pad{height:calc(env(safe-area-inset-bottom, 0px) + 16px)}
 </style>
 </head>
 <body>
 
-<!-- ===== LOGIN ===== -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-logo">
@@ -183,7 +180,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
   </div>
 </div>
 
-<!-- ===== ADMIN MAIN ===== -->
 <div id="adminMain">
   <header class="adm-header">
     <div class="header-inner">
@@ -203,7 +199,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
     <button class="tab-btn" onclick="switchTab('settings',this)">⚙️ 网站设置</button>
   </div>
 
-  <!-- TAB: 短剧管理 -->
   <div class="tab-content active" id="tabDramas">
     <div class="stats-row">
       <div class="stat-box"><b id="stTotal">-</b><span>已登记作品</span></div>
@@ -211,13 +206,13 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
       <div class="stat-box"><b id="stSold">-</b><span>总已售股数</span></div>
       <div class="stat-box"><b id="stUp">-</b><span>今日上涨</span></div>
     </div>
+    <button class="btn btn-warn btn-block" id="oneClickBtn" onclick="oneClickRandomAll()" style="margin-bottom:14px">🎲 一键随机涨跌（全部作品 · 今日）</button>
     <div class="section-title">作品列表</div>
     <div id="dramaList"><div style="text-align:center;padding:40px;color:var(--muted)"><div class="spin"></div><div style="margin-top:12px;font-size:13px">加载中…</div></div></div>
     <button class="add-drama-btn" onclick="openEditModal(null)">＋ 添加新作品</button>
     <div class="bottom-pad"></div>
   </div>
 
-  <!-- TAB: 价格录入 -->
   <div class="tab-content" id="tabPrices">
     <div class="card">
       <div class="card-title">录入今日价格</div>
@@ -238,25 +233,56 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
           <input type="number" id="priceInput" step="0.01" min="0" placeholder="输入今日价格">
         </div>
         <button class="btn btn-primary btn-block" onclick="savePrice()">保存今日价格</button>
-        
         <div class="add-price-card">
-          <h4>📅 批量添加历史价格</h4>
+          <h4>📅 添加单条历史价格</h4>
           <div class="add-price-form">
             <input type="date" id="historyDate" placeholder="选择日期">
             <input type="number" id="historyPrice" step="0.01" min="0" placeholder="输入价格">
-            <button class="btn btn-primary btn-sm" onclick="saveHistoryPrice()">添加历史价格</button>
+            <button class="btn btn-primary btn-sm" onclick="saveHistoryPrice()">添加</button>
+          </div>
+        </div>
+        <div class="gen-card">
+          <h4>🎲 区间随机生成价格走势</h4>
+          <div class="form-grid" style="margin-bottom:10px">
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">起始日期</div>
+              <input type="date" id="genStartDate" style="padding:8px 10px;font-size:13px">
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">结束日期</div>
+              <input type="date" id="genEndDate" style="padding:8px 10px;font-size:13px">
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom:10px">
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">起始价格（$）</div>
+              <input type="number" id="genStartPrice" step="0.01" min="0" placeholder="80" style="padding:8px 10px;font-size:13px">
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">结束价格（$）</div>
+              <input type="number" id="genEndPrice" step="0.01" min="0" placeholder="270" style="padding:8px 10px;font-size:13px">
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--faint);margin-bottom:10px">走势会包含：小幅上涨、大涨、平盘、小跌，整体趋势向目标价靠拢</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="previewGenPrices()">👁 预览走势</button>
+            <button class="btn btn-warn btn-sm" id="genCommitBtn" style="display:none" onclick="commitGenPrices()">⚡ 写入数据库</button>
+            <button class="btn btn-ghost btn-sm" id="genRerollBtn" style="display:none" onclick="rerollGenPrices()">🎲 重新随机</button>
+          </div>
+          <div id="genPreviewBox" style="display:none">
+            <div style="font-size:12px;color:var(--muted);margin:10px 0 6px">预览（共 <span id="genCount">0</span> 天）</div>
+            <div class="gen-preview" id="genPreviewList"></div>
           </div>
         </div>
       </div>
     </div>
     <div class="card" id="priceHistoryCard" style="display:none">
-      <div class="card-title">近期价格记录 <span style="font-size:11px;font-weight:400;color:var(--faint)">点击 ✏️ 修改历史价格与日期</span></div>
+      <div class="card-title">近期价格记录 <span style="font-size:11px;font-weight:400;color:var(--faint)">点击 ✏️ 修改</span></div>
       <div id="priceHistoryList"></div>
     </div>
     <div class="bottom-pad"></div>
   </div>
 
-  <!-- TAB: 网站设置 -->
   <div class="tab-content" id="tabSettings">
     <div class="card">
       <div class="card-title">网站信息</div>
@@ -265,7 +291,7 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
         <input type="text" id="siteTitle" placeholder="Encore Films">
       </div>
       <div class="setting-row">
-        <label class="setting-label">副标题（韩文）</label>
+        <label class="setting-label">副标题（韩文，前台顶部显示）</label>
         <input type="text" id="siteSub" placeholder="숏드라마 투자 플랫폼">
       </div>
       <div class="setting-row">
@@ -288,7 +314,7 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
       </div>
     </div>
     <div class="card">
-      <div class="card-title">LINE 联系设置</div>
+      <div class="card-title">LINE 默认联系方式（全局兜底）</div>
       <div class="setting-row">
         <label class="setting-label">LINE 二维码图片</label>
         <label class="qr-upload" id="qrUploadArea">
@@ -304,6 +330,7 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
         <label class="setting-label">LINE ID</label>
         <input type="text" id="lineId" placeholder="@encorefilms">
       </div>
+      <div class="form-hint">每部剧可在"短剧管理"里单独设置 LINE ID 和二维码，未填的剧自动使用这里的默认值。</div>
     </div>
     <div class="card">
       <div class="card-title">主题颜色 <span style="font-weight:400;font-size:12px;color:var(--muted)" id="themeName"></span></div>
@@ -314,7 +341,6 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
   </div>
 </div>
 
-<!-- ===== EDIT DRAMA MODAL ===== -->
 <div class="modal-overlay" id="editModal">
   <div class="modal-sheet">
     <div class="modal-grab"></div>
@@ -336,11 +362,11 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
       </div>
       <div class="form-row">
         <div class="form-label">剧名（韩文）</div>
-        <input type="text" id="editTitle" placeholder="예：첫사랑 판권">
+        <input type="text" id="editTitle" placeholder="예: 첫사랑 판권">
       </div>
       <div class="form-row">
-        <div class="form-label">作品简介</div>
-        <textarea id="editDesc" placeholder="韩文或中文简介…"></textarea>
+        <div class="form-label">作品简介（韩文）</div>
+        <textarea id="editDesc" placeholder="韩文简介…"></textarea>
       </div>
       <div class="form-grid">
         <div class="form-row">
@@ -351,6 +377,31 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
           <div class="form-label">已售股数</div>
           <input type="number" id="editSold" min="0" placeholder="0">
         </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <div class="form-label">预约人数 <span style="color:var(--faint);font-size:11px">卡片+详情显示</span></div>
+          <input type="number" id="editReserve" min="0" placeholder="0">
+        </div>
+        <div class="form-row">
+          <div class="form-label">今日浏览数 <span style="color:var(--faint);font-size:11px">卡片+详情显示</span></div>
+          <input type="number" id="editViews" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-label">这部剧专属 LINE ID <span style="color:var(--faint);font-size:11px">留空则用全局默认</span></div>
+        <input type="text" id="editLineId" placeholder="@drama01">
+      </div>
+      <div class="form-row">
+        <div class="form-label">这部剧专属 LINE 二维码 <span style="color:var(--faint);font-size:11px">留空则用全局默认</span></div>
+        <label class="qr-upload" id="editQrUploadArea" style="width:120px;height:120px">
+          <span style="font-size:24px">📷</span>
+          <span>点击上传</span>
+          <img id="editQrPreview" src="" alt="" style="display:none">
+          <input type="file" accept="image/*" onchange="uploadImage(this,'drama_qr')">
+        </label>
+        <div class="form-hint" style="margin-top:8px">或直接粘贴图片链接：</div>
+        <input type="url" id="editLineQr" placeholder="https://..." style="margin-top:6px" oninput="previewEditQr()">
       </div>
       <div class="form-row">
         <div class="form-label">排序（数字越小越靠前）</div>
@@ -370,14 +421,13 @@ header.adm-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92
 
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
 
 const SB_URL = 'https://unsxprbxztpgholjojkh.supabase.co';
-const SB_SVC = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVuc3hwcmJ4enRwZ2hvbGpvamtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NDgwOTc5NCwiZXhwIjoyMTEwMzg1Nzk0fQ.Xw2NOTEvZEK4PE1D6hNBCC3j4nWTV942GKrxzsSZhVI';
-const PASSWORD_PINYIN = 'niudehua';
-const PASSWORD_CHINESE = '牛得滑';
+const SB_KEY = 'sb_publishable_b4pX34u4nPo9AH9ggRJ1PQ_S6DUPw-S';
+const ADMIN_EMAIL = 'admin@encorefilms.kr';
 
 const THEMES = [
   {n:'极光蓝',p:'#00d4ff',s:'#3b82f6',bg:'#070b1f'},
@@ -398,27 +448,49 @@ const THEMES = [
   {n:'午夜黑',p:'#818cf8',s:'#3730a3',bg:'#020617'}
 ];
 
-const supabase = window.supabase.createClient(SB_URL, SB_SVC);
+const supabase = window.supabase.createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
-let DRAMAS = [], SETTINGS = {}, currentTheme = 0, pendingPosterUrl = '', pendingLogoUrl = '', pendingQrUrl = '';
+let DRAMAS = [], SETTINGS = {}, currentTheme = 0;
+let pendingPosterUrl = '', pendingLogoUrl = '', pendingQrUrl = '', pendingDramaQrUrl = '';
+let genPriceData = [];
+
+// ===== 自动恢复登录 =====
+supabase.auth.getSession().then(({data:{session}}) => {
+  if(session) showAdmin();
+});
 
 // ===== LOGIN =====
-function doLogin(){
+async function doLogin(){
   const val = $('pwInput').value.trim();
-  if(val === PASSWORD_CHINESE || val === PASSWORD_PINYIN){
-    $('loginScreen').style.display = 'none';
-    $('adminMain').style.display = 'flex';
-    $('adminMain').style.flexDirection = 'column';
-    init();
-  } else {
-    $('loginErr').textContent = '密码错误，请重试';
-    $('loginScreen').querySelector('.login-card').classList.remove('login-shake');
-    void $('loginScreen').querySelector('.login-card').offsetWidth;
-    $('loginScreen').querySelector('.login-card').classList.add('login-shake');
+  if(!val){ $('loginErr').textContent = '请输入密码'; return; }
+  const btn = document.querySelector('.login-btn');
+  btn.disabled = true; btn.textContent = '登录中…';
+  try {
+    const {error} = await supabase.auth.signInWithPassword({email: ADMIN_EMAIL, password: val});
+    if(error) throw error;
+    showAdmin();
+  } catch(e) {
+    const msg = e.message || '';
+    $('loginErr').textContent = (msg.includes('Invalid') || msg.includes('credentials')) ? '密码错误，请重试' : msg;
+    const card = $('loginScreen').querySelector('.login-card');
+    card.classList.remove('login-shake');
+    void card.offsetWidth;
+    card.classList.add('login-shake');
     $('pwInput').value = '';
+  } finally {
+    btn.disabled = false; btn.textContent = '登 录';
   }
 }
-function doLogout(){
+
+function showAdmin(){
+  $('loginScreen').style.display = 'none';
+  $('adminMain').style.display = 'flex';
+  $('adminMain').style.flexDirection = 'column';
+  init();
+}
+
+async function doLogout(){
+  await supabase.auth.signOut();
   $('adminMain').style.display = 'none';
   $('loginScreen').style.display = 'flex';
   $('pwInput').value = '';
@@ -510,11 +582,16 @@ async function loadDramas(){
       const pts = (by[d.id]||[]).slice(0,15).reverse();
       const price = pts.length ? pts[pts.length-1].price : null;
       const chg = pts.length >= 2 ? (pts[pts.length-1].price - pts[pts.length-2].price)/pts[pts.length-2].price*100 : null;
-      return {...d, pts, price, chg};
+      return {...d, pts, price, chg, reserve: Number(d.reservation_count)||0, views: Number(d.today_views)||0};
     });
     renderDramaList();
     updateStats();
   } catch(e){ toast('加载失败：'+e.message,'err'); }
+}
+
+function fmtV(n){
+  n = Number(n)||0;
+  return n >= 10000 ? (n/10000).toFixed(1).replace(/\.0$/,'')+'만' : n.toLocaleString('ko-KR');
 }
 
 function renderDramaList(){
@@ -531,6 +608,8 @@ function renderDramaList(){
         <div class="drama-info-row">
           <span>已售 ${d.sold_shares||0}/${d.total_shares||0}（${pct}%）</span>
           <span class="${chgCls}">${chgText}</span>
+          <span>预约 <b class="hotnum">${fmtV(d.reserve)}</b>명</span>
+          <span>今日 <b class="hotnum">${fmtV(d.views)}</b></span>
         </div>
       </div>
       <div class="drama-price">${d.price!==null?'$'+Number(d.price).toLocaleString('en-US',{maximumFractionDigits:2}):'—'}</div>
@@ -548,9 +627,45 @@ function updateStats(){
 
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+// ===== 一键随机涨跌（全部作品 · 今日） =====
+function randChangePct(){
+  const r = Math.random();
+  if(r < 0.62) return 0.4 + Math.random() * 3.6;      // 小涨 ~ 中涨
+  if(r < 0.78) return 3.8 + Math.random() * 6.2;      // 大涨
+  if(r < 0.88) return 0;                               // 平盘
+  return -(0.4 + Math.random() * 3.2);                 // 小跌
+}
+async function oneClickRandomAll(){
+  if(!DRAMAS.length){ toast('没有作品','err'); return; }
+  const targets = DRAMAS.filter(d => d.price !== null && d.price > 0);
+  if(!targets.length){ toast('所有作品都还没有价格，请先录一次价','err'); return; }
+  if(!confirm('给 '+targets.length+' 部作品生成今日随机涨跌价格？今日已有价格会被覆盖。')) return;
+  const btn = $('oneClickBtn');
+  btn.disabled = true; const old = btn.textContent; btn.textContent = '生成中…';
+  try{
+    const today = todayKST();
+    const rows = targets.map(d => {
+      const pct = randChangePct();
+      const next = Math.max(0.01, Math.round(d.price * (1 + pct/100) * 100) / 100);
+      return {drama_id: d.id, price_date: today, price: next};
+    });
+    for(let i=0; i<rows.length; i+=20){
+      await sbUpsert('price_history', rows.slice(i,i+20), 'drama_id,price_date');
+    }
+    toast('已更新 '+rows.length+' 部作品今日价格 ✓');
+    await loadDramas();
+  } catch(e){
+    toast('生成失败：'+e.message,'err');
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+window.oneClickRandomAll = oneClickRandomAll;
+
 // ===== EDIT MODAL =====
 function openEditModal(id){
   pendingPosterUrl = '';
+  pendingDramaQrUrl = '';
   const d = id ? DRAMAS.find(x => x.id===id) : null;
   $('editModalTitle').textContent = d ? '编辑作品' : '添加新作品';
   $('editId').value = d ? d.id : '';
@@ -558,12 +673,19 @@ function openEditModal(id){
   $('editDesc').value = d ? (d.description||'') : '';
   $('editTotal').value = d ? (d.total_shares ?? '') : '';
   $('editSold').value = d ? (d.sold_shares ?? '') : '';
+  $('editReserve').value = d ? (d.reserve ?? 0) : 0;
+  $('editViews').value = d ? (d.views ?? 0) : 0;
+  $('editLineId').value = d ? (d.line_id||'') : '';
+  $('editLineQr').value = d ? (d.line_qr_url||'') : '';
   $('editSort').value = d ? (d.sort_order||0) : DRAMAS.length;
   $('editPrice').value = '';
   $('posterUrl').value = d ? (d.poster_url||'') : '';
   const prev = $('posterPreview');
   if(d && d.poster_url){ prev.src=d.poster_url; prev.style.display='block'; }
   else { prev.src=''; prev.style.display='none'; }
+  const qprev = $('editQrPreview');
+  if(d && d.line_qr_url){ qprev.src=d.line_qr_url; qprev.style.display='block'; }
+  else { qprev.src=''; qprev.style.display='none'; }
   $('deleteDramaBtn').style.display = d ? 'flex' : 'none';
   $('editModal').classList.add('on');
   document.body.style.overflow = 'hidden';
@@ -581,21 +703,26 @@ async function saveDrama(){
   const desc = $('editDesc').value.trim();
   const total = parseInt($('editTotal').value)||0;
   const sold = parseInt($('editSold').value)||0;
+  const reserve = parseInt($('editReserve').value)||0;
+  const views = parseInt($('editViews').value)||0;
   const sort = parseInt($('editSort').value)||0;
   const initPrice = parseFloat($('editPrice').value)||null;
+  const lineId = $('editLineId').value.trim();
+  const lineQr = $('editLineQr').value.trim() || pendingDramaQrUrl || (id ? DRAMAS.find(d=>d.id==id)?.line_qr_url||null : null);
   const posterUrl = $('posterUrl').value.trim() || pendingPosterUrl || (id ? DRAMAS.find(d=>d.id==id)?.poster_url||null : null);
   if(!title){ toast('请填写剧名','err'); return; }
   if(total <= 0){ toast('请填写总股数','err'); return; }
   if(sold > total){ toast('已售股数不能大于总股数','err'); return; }
-  const payload = { title, description:desc, poster_url:posterUrl, total_shares:total, sold_shares:sold, sort_order:sort };
+  const payload = {
+    title, description:desc, poster_url:posterUrl,
+    total_shares:total, sold_shares:sold, sort_order:sort,
+    line_id: lineId||null, line_qr_url: lineQr||null,
+    reservation_count: reserve, today_views: views
+  };
   try{
     let dramaId = id ? parseInt(id) : null;
-    if(id){
-      await sbUpdate('dramas', dramaId, payload);
-    } else {
-      const res = await sbInsert('dramas', payload);
-      dramaId = res[0].id;
-    }
+    if(id){ await sbUpdate('dramas', dramaId, payload); }
+    else { const res = await sbInsert('dramas', payload); dramaId = res[0].id; }
     if(initPrice && dramaId){
       await sbUpsert('price_history', [{drama_id:dramaId, price_date:todayKST(), price:initPrice}], 'drama_id,price_date');
     }
@@ -630,49 +757,21 @@ async function uploadImage(input, type){
   toast('上传中…','ok');
   try{
     const url = await sbUpload('media', path, file);
-    if(type === 'poster'){
-      pendingPosterUrl = url;
-      $('posterPreview').src = url; $('posterPreview').style.display = 'block';
-      $('posterUrl').value = url;
-    } else if(type === 'logo'){
-      pendingLogoUrl = url;
-      $('logoPreview').src = url; $('logoPreview').style.display = 'block';
-      $('logoUrl').value = url;
-    } else if(type === 'qr'){
-      pendingQrUrl = url;
-      $('qrPreview').src = url; $('qrPreview').style.display = 'block';
-      $('qrUrl').value = url;
-    }
-    toast(type === 'poster' ? '上传成功 ✓ 记得点"保存作品"' : '上传成功 ✓ 记得点"保存所有设置"');
-  } catch(e){
-    toast('上传失败：'+e.message,'err');
-    console.error(e);
-  }
+    if(type === 'poster'){ pendingPosterUrl=url; $('posterPreview').src=url; $('posterPreview').style.display='block'; $('posterUrl').value=url; }
+    else if(type === 'logo'){ pendingLogoUrl=url; $('logoPreview').src=url; $('logoPreview').style.display='block'; $('logoUrl').value=url; }
+    else if(type === 'qr'){ pendingQrUrl=url; $('qrPreview').src=url; $('qrPreview').style.display='block'; $('qrUrl').value=url; }
+    else if(type === 'drama_qr'){ pendingDramaQrUrl=url; $('editQrPreview').src=url; $('editQrPreview').style.display='block'; $('editLineQr').value=url; }
+    toast((type==='poster'||type==='drama_qr')?'上传成功 ✓ 记得点"保存作品"':'上传成功 ✓ 记得点"保存所有设置"');
+  } catch(e){ toast('上传失败：'+e.message,'err'); console.error(e); }
+  finally { input.value = ''; }
 }
 window.uploadImage = uploadImage;
 
-function previewPosterUrl(){
-  const url = $('posterUrl').value.trim();
-  const prev = $('posterPreview');
-  if(url){ prev.src=url; prev.style.display='block'; }
-  else { prev.src=''; prev.style.display='none'; }
-  pendingPosterUrl = url;
-}
-function previewLogoUrl(){
-  const url = $('logoUrl').value.trim();
-  const prev = $('logoPreview');
-  if(url){ prev.src=url; prev.style.display='block'; }
-  else { prev.src=''; prev.style.display='none'; }
-}
-function previewQrUrl(){
-  const url = $('qrUrl').value.trim();
-  const prev = $('qrPreview');
-  if(url){ prev.src=url; prev.style.display='block'; }
-  else { prev.src=''; prev.style.display='none'; }
-}
-window.previewPosterUrl = previewPosterUrl;
-window.previewLogoUrl = previewLogoUrl;
-window.previewQrUrl = previewQrUrl;
+function previewPosterUrl(){ const url=$('posterUrl').value.trim(); const p=$('posterPreview'); if(url){p.src=url;p.style.display='block';}else{p.src='';p.style.display='none';} pendingPosterUrl=url; }
+function previewLogoUrl(){ const url=$('logoUrl').value.trim(); const p=$('logoPreview'); if(url){p.src=url;p.style.display='block';}else{p.src='';p.style.display='none';} }
+function previewQrUrl(){ const url=$('qrUrl').value.trim(); const p=$('qrPreview'); if(url){p.src=url;p.style.display='block';}else{p.src='';p.style.display='none';} }
+function previewEditQr(){ const url=$('editLineQr').value.trim(); const p=$('editQrPreview'); if(url){p.src=url;p.style.display='block';}else{p.src='';p.style.display='none';} pendingDramaQrUrl=url; }
+window.previewPosterUrl=previewPosterUrl; window.previewLogoUrl=previewLogoUrl; window.previewQrUrl=previewQrUrl; window.previewEditQr=previewEditQr;
 
 // ===== PRICE =====
 function loadPriceSelects(){
@@ -680,34 +779,35 @@ function loadPriceSelects(){
   const cur = sel.value;
   sel.innerHTML = '<option value="">— 请选择 —</option>' +
     DRAMAS.map(d => `<option value="${d.id}">${esc(d.title||'（未命名）')}</option>`).join('');
-  if(cur) { sel.value = cur; loadPriceHistory(); }
+  if(cur){ sel.value=cur; loadPriceHistory(); }
   $('todayDateLabel').textContent = ' ' + todayKST()+' (KST)';
 }
 
 async function loadPriceHistory(){
   const id = $('priceSelect').value;
   if(!id){ $('priceCurrentBox').style.display='none'; $('priceHistoryCard').style.display='none'; return; }
+  genPriceData = [];
+  $('genPreviewBox').style.display='none';
+  $('genCommitBtn').style.display='none';
+  $('genRerollBtn').style.display='none';
   try{
-    const rows = await sbGet('price_history', {eq: {drama_id: id}, order: {col: 'price_date', asc: false}, limit: 30});
+    const rows = await sbGet('price_history', {eq:{drama_id:id}, order:{col:'price_date',asc:false}, limit:30});
     $('priceCurrentBox').style.display = 'block';
     if(rows.length){
       $('pcValue').textContent = '$'+Number(rows[0].price).toLocaleString('en-US',{maximumFractionDigits:2});
       if(rows.length >= 2){
         const chg = (rows[0].price - rows[1].price)/rows[1].price*100;
-        const cls = chg >= 0 ? 'up' : 'down';
-        $('pcChg').className = 'pcchg '+cls;
+        $('pcChg').className = 'pcchg '+(chg>=0?'up':'down');
         $('pcChg').textContent = (chg>=0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'% 较前日';
-      } else { $('pcChg').className = 'pcchg'; $('pcChg').textContent = ''; }
+      } else { $('pcChg').className='pcchg'; $('pcChg').textContent=''; }
       $('priceInput').placeholder = Number(rows[0].price).toFixed(2);
     } else {
-      $('pcValue').textContent = '—';
-      $('pcChg').className = 'pcchg';
-      $('pcChg').textContent = '暂无数据';
+      $('pcValue').textContent='—'; $('pcChg').className='pcchg'; $('pcChg').textContent='暂无数据';
     }
     if(rows.length){
       $('priceHistoryCard').style.display = 'block';
       $('priceHistoryList').innerHTML = rows.map((r,i) => {
-        const chg = i < rows.length-1 ? (r.price-rows[i+1].price)/rows[i+1].price*100 : null;
+        const chg = i<rows.length-1 ? (r.price-rows[i+1].price)/rows[i+1].price*100 : null;
         const cls = chg===null?'flat':chg>0?'up':'down';
         const chgTxt = chg===null?'—':(chg>=0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'%';
         return `<div class="ph-row" id="phrow-${r.id}">
@@ -723,7 +823,6 @@ async function loadPriceHistory(){
 }
 window.loadPriceHistory = loadPriceHistory;
 
-// 编辑历史价格 — 可以同时修改日期和价格
 function editPriceRow(rowId, dramaId, date, price){
   const row = document.getElementById('phrow-'+rowId);
   if(!row) return;
@@ -739,19 +838,16 @@ function editPriceRow(rowId, dramaId, date, price){
 }
 window.editPriceRow = editPriceRow;
 
-// 修复：直接更新原记录，不再"先删后插"，避免失败时丢数据
 async function savePriceEdit(rowId, dramaId){
   const inpDate = document.getElementById('phedit-date-'+rowId);
   const inpPrice = document.getElementById('phedit-price-'+rowId);
   if(!inpDate || !inpPrice) return;
-  const newDate = inpDate.value;
-  const newPrice = parseFloat(inpPrice.value);
-  if(!newDate || !newPrice || newPrice <= 0){ toast('请输入有效日期和价格','err'); return; }
+  const newDate = inpDate.value, newPrice = parseFloat(inpPrice.value);
+  if(!newDate || !newPrice || newPrice<=0){ toast('请输入有效日期和价格','err'); return; }
   try{
-    await sbUpdate('price_history', rowId, {price_date: newDate, price: newPrice});
+    await sbUpdate('price_history', rowId, {price_date:newDate, price:newPrice});
     toast('价格已更新 ✓');
-    await loadPriceHistory();
-    await loadDramas();
+    await loadPriceHistory(); await loadDramas();
   } catch(e){
     if(/duplicate key/i.test(e.message)) toast('该日期已有价格记录，请直接修改那一条','err');
     else toast('更新失败：'+e.message,'err');
@@ -759,21 +855,18 @@ async function savePriceEdit(rowId, dramaId){
 }
 window.savePriceEdit = savePriceEdit;
 
-// 添加历史价格（任意日期）
 async function saveHistoryPrice(){
   const id = $('priceSelect').value;
   const date = $('historyDate').value;
   const price = parseFloat($('historyPrice').value);
   if(!id){ toast('请选择作品','err'); return; }
   if(!date){ toast('请选择日期','err'); return; }
-  if(!price || price <= 0){ toast('请输入有效价格','err'); return; }
+  if(!price || price<=0){ toast('请输入有效价格','err'); return; }
   try{
     await sbUpsert('price_history', [{drama_id:parseInt(id), price_date:date, price}], 'drama_id,price_date');
-    $('historyDate').value = '';
-    $('historyPrice').value = '';
+    $('historyDate').value=''; $('historyPrice').value='';
     toast('历史价格已添加 ✓');
-    await loadPriceHistory();
-    await loadDramas();
+    await loadPriceHistory(); await loadDramas();
   } catch(e){ toast('保存失败：'+e.message,'err'); }
 }
 window.saveHistoryPrice = saveHistoryPrice;
@@ -782,13 +875,12 @@ async function savePrice(){
   const id = $('priceSelect').value;
   const price = parseFloat($('priceInput').value);
   if(!id){ toast('请选择作品','err'); return; }
-  if(!price || price <= 0){ toast('请输入有效价格','err'); return; }
+  if(!price || price<=0){ toast('请输入有效价格','err'); return; }
   try{
     await sbUpsert('price_history', [{drama_id:parseInt(id), price_date:todayKST(), price}], 'drama_id,price_date');
-    $('priceInput').value = '';
+    $('priceInput').value='';
     toast('价格已保存 ✓');
-    await loadPriceHistory();
-    await loadDramas();
+    await loadPriceHistory(); await loadDramas();
   } catch(e){ toast('保存失败：'+e.message,'err'); }
 }
 window.savePrice = savePrice;
@@ -798,16 +890,116 @@ async function deletePrice(rowId){
   try{
     await sbDelete('price_history', rowId);
     toast('已删除');
-    await loadPriceHistory();
-    await loadDramas();
+    await loadPriceHistory(); await loadDramas();
   } catch(e){ toast('删除失败：'+e.message,'err'); }
 }
 window.deletePrice = deletePrice;
 
+// ===== 区间随机价格生成器 =====
+function genRandomPrices(startDate, endDate, startPrice, endPrice){
+  const dates = [];
+  let cur = new Date(startDate + 'T00:00:00Z');
+  const end = new Date(endDate + 'T00:00:00Z');
+  while(cur <= end){
+    dates.push(cur.toISOString().slice(0,10));
+    cur.setUTCDate(cur.getUTCDate()+1);
+  }
+  if(dates.length < 2) return [];
+  const n = dates.length;
+  const prices = new Array(n);
+  prices[0] = startPrice;
+  prices[n-1] = endPrice;
+  for(let i = 1; i < n-1; i++){
+    const progress = i / (n-1);
+    const trend = startPrice + (endPrice - startPrice) * progress;
+    const r = Math.random();
+    let delta;
+    if(r < 0.15){ delta = trend * (0.05 + Math.random() * 0.10); }
+    else if(r < 0.60){ delta = trend * (0.005 + Math.random() * 0.045); }
+    else if(r < 0.80){ delta = trend * (-0.005 + Math.random() * 0.01); }
+    else { delta = trend * (-0.005 - Math.random() * 0.035); }
+    const trendPull = (trend - prices[i-1]) * 0.35;
+    let p = prices[i-1] + trendPull + delta;
+    p = Math.max(p, startPrice * 0.1);
+    prices[i] = Math.round(p * 100) / 100;
+  }
+  return dates.map((d,i) => ({date:d, price:prices[i]}));
+}
+
+function previewGenPrices(){
+  const id = $('priceSelect').value;
+  if(!id){ toast('请先选择作品','err'); return; }
+  const startDate = $('genStartDate').value;
+  const endDate = $('genEndDate').value;
+  const startPrice = parseFloat($('genStartPrice').value);
+  const endPrice = parseFloat($('genEndPrice').value);
+  if(!startDate || !endDate){ toast('请填写起止日期','err'); return; }
+  if(startDate > endDate){ toast('起始日期不能晚于结束日期','err'); return; }
+  if(!startPrice || startPrice<=0 || !endPrice || endPrice<=0){ toast('请填写有效的起止价格','err'); return; }
+  genPriceData = genRandomPrices(startDate, endDate, startPrice, endPrice);
+  if(!genPriceData.length){ toast('日期区间至少需要2天','err'); return; }
+  renderGenPreview();
+  $('genPreviewBox').style.display='block';
+  $('genCommitBtn').style.display='inline-flex';
+  $('genRerollBtn').style.display='inline-flex';
+}
+window.previewGenPrices = previewGenPrices;
+
+function rerollGenPrices(){
+  const startDate = $('genStartDate').value;
+  const endDate = $('genEndDate').value;
+  const startPrice = parseFloat($('genStartPrice').value);
+  const endPrice = parseFloat($('genEndPrice').value);
+  genPriceData = genRandomPrices(startDate, endDate, startPrice, endPrice);
+  renderGenPreview();
+  toast('已重新随机 🎲','ok');
+}
+window.rerollGenPrices = rerollGenPrices;
+
+function renderGenPreview(){
+  $('genCount').textContent = genPriceData.length;
+  $('genPreviewList').innerHTML = genPriceData.map((row, i) => {
+    const prev = i > 0 ? genPriceData[i-1].price : null;
+    const chg = prev ? (row.price - prev) / prev * 100 : null;
+    const cls = chg===null?'flat':chg>0.3?'up':chg<-0.3?'down':'flat';
+    const chgTxt = chg===null?'起始':(chg>=0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'%';
+    return `<div class="gen-preview-row">
+      <span class="gp-date">${row.date}</span>
+      <span class="gp-price">$${Number(row.price).toLocaleString('en-US',{maximumFractionDigits:2})}</span>
+      <span class="gp-chg ${cls}">${chgTxt}</span>
+    </div>`;
+  }).join('');
+}
+
+async function commitGenPrices(){
+  const id = $('priceSelect').value;
+  if(!id){ toast('请先选择作品','err'); return; }
+  if(!genPriceData.length){ toast('请先生成预览','err'); return; }
+  const btn = $('genCommitBtn');
+  btn.disabled = true; btn.textContent = '写入中…';
+  try{
+    const rows = genPriceData.map(r => ({drama_id:parseInt(id), price_date:r.date, price:r.price}));
+    for(let i=0; i<rows.length; i+=20){
+      await sbUpsert('price_history', rows.slice(i,i+20), 'drama_id,price_date');
+    }
+    toast(`成功写入 ${genPriceData.length} 条价格记录 ✓`);
+    genPriceData = [];
+    $('genPreviewBox').style.display='none';
+    $('genCommitBtn').style.display='none';
+    $('genRerollBtn').style.display='none';
+    await loadPriceHistory(); await loadDramas();
+  } catch(e){
+    toast('写入失败：'+e.message,'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '⚡ 写入数据库';
+  }
+}
+window.commitGenPrices = commitGenPrices;
+
 // ===== SETTINGS =====
 async function loadSettings(){
   try{
-    const rows = await sbGet('settings', {eq: {id: 1}});
+    const rows = await sbGet('settings', {eq:{id:1}});
     SETTINGS = rows[0] || {};
     $('siteTitle').value = SETTINGS.site_title || 'Encore Films';
     $('siteSub').value = SETTINGS.site_subtitle || '숏드라마 투자 플랫폼';
@@ -819,17 +1011,14 @@ async function loadSettings(){
     if(SETTINGS.line_qr_url){ $('qrPreview').src=SETTINGS.line_qr_url; $('qrPreview').style.display='block'; }
     currentTheme = Number(SETTINGS.theme)||0;
     updateThemeGrid();
-  } catch(e){
-    console.error('Settings load:', e);
-    toast('设置读取失败：'+e.message,'err');
-  }
+  } catch(e){ console.error('Settings load:', e); toast('设置读取失败：'+e.message,'err'); }
 }
 
 async function saveSettings(){
   const payload = {
-    id: 1,
+    id:1,
     site_title: $('siteTitle').value.trim() || 'Encore Films',
-    site_subtitle: $('siteSub').value.trim(),
+    site_subtitle: $('siteSub').value.trim() || '숏드라마 투자 플랫폼',
     currency: $('siteCurrency').value.trim() || '$',
     line_id: $('lineId').value.trim(),
     logo_url: $('logoUrl').value.trim() || null,
@@ -846,8 +1035,7 @@ window.saveSettings = saveSettings;
 
 // ===== THEME =====
 function buildThemeGrid(){
-  const grid = $('themeGrid');
-  grid.innerHTML = THEMES.map((t,i) =>
+  $('themeGrid').innerHTML = THEMES.map((t,i) =>
     `<div class="theme-swatch${i===currentTheme?' active':''}" style="background:${t.p}" title="${t.n}" onclick="selectTheme(${i})"></div>`
   ).join('');
   $('themeName').textContent = THEMES[currentTheme]?.n || '';
@@ -856,10 +1044,19 @@ function updateThemeGrid(){
   document.querySelectorAll('.theme-swatch').forEach((el,i) => el.classList.toggle('active', i===currentTheme));
   $('themeName').textContent = THEMES[currentTheme]?.n || '';
 }
-function selectTheme(i){ currentTheme = i; updateThemeGrid(); }
+function selectTheme(i){ currentTheme=i; updateThemeGrid(); }
 window.selectTheme = selectTheme;
 
-$('editModal').addEventListener('click', e => { if(e.target === $('editModal')) closeEditModal(); });
+// ===== 弹窗关闭修复：长按拖选文字时鼠标滑出弹窗不再误关闭 =====
+(function(){
+  const modal = $('editModal');
+  let downOnOverlay = false;
+  modal.addEventListener('pointerdown', e => { downOnOverlay = (e.target === modal); });
+  modal.addEventListener('click', e => {
+    if(e.target === modal && downOnOverlay) closeEditModal();
+    downOnOverlay = false;
+  });
+})();
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeEditModal(); });
 
 })();
